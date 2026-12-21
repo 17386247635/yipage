@@ -207,10 +207,10 @@ export function output(doc,html) {
   const target=r=>r.translation && r.translation!==r.text && repeated(r.translation)
     ? fallback(r.text) : r.translation||'〔尚未翻译〕'
   const empty='本页无可提取的文字'
-  if(!html) return '\ufeff'+doc.name+'\n\n'+doc.pages.map((p,i)=>'第 '+(i+1)+' 页\n\n'+
+  if(!html) return '\ufeff'+doc.name+' · 译页 Yipage\n\n'+doc.pages.map((p,i)=>'第 '+(i+1)+' 页\n\n'+
     (p.map(r=>r.text+'\n'+target(r)).join('\n\n')||empty)).join('\n\n')
   return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+
-    escape(doc.name)+'</title><style>body{max-width:1050px;margin:4% auto;padding:0 4%;font:17px/1.8 Georgia,serif;color:#253a36;overflow-wrap:anywhere}h2{font:16px sans-serif;color:#14675c}section{break-before:page}section:first-of-type{break-before:auto}article{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:1em 0;break-inside:avoid;border-top:1px solid #ddd}@media(max-width:620px){article{display:block}article div+div{color:#14675c}}</style><h1>'+
-    escape(doc.name)+'</h1>'+doc.pages.map((p,i)=>'<section><h2>第 '+(i+1)+' 页</h2>'+
+    escape(doc.name)+' · 译页 Yipage</title><style>body{max-width:1050px;margin:4% auto;padding:0 4%;font:17px/1.8 Georgia,serif;color:#253a36;overflow-wrap:anywhere}h2{font:16px sans-serif;color:#14675c}section{break-before:page}section:first-of-type{break-before:auto}article{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:1em 0;break-inside:avoid;border-top:1px solid #ddd}@media(max-width:620px){article{display:block}article div+div{color:#14675c}}</style><h1>'+
+    escape(doc.name)+'</h1><small>译页 Yipage</small>'+doc.pages.map((p,i)=>'<section><h2>第 '+(i+1)+' 页</h2>'+
       (p.map(r=>'<article><div>'+escape(r.text)+'</div><div>'+escape(target(r))+'</div></article>').join('')||empty)+'</section>').join('')+'</html>'
 }

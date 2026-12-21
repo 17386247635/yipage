@@ -293,7 +293,7 @@ function show(next){
   $('compact').hidden=next!=='home'
   $('homeNav').classList.toggle('selected',next==='home')
   $('toolPdf').classList.toggle('selected',next==='confirm')
-  document.title=({home:'PDF 中英对照阅读',confirm:'确认翻译',reader:doc?.name})[next]+' · 双页'
+  document.title=next==='home'?'译页 Yipage · PDF 中英对照阅读':(next==='confirm'?'确认翻译':doc.name)+' · 译页 Yipage'
   window.scrollTo(0,0)
 }
 function setDoc(next){
@@ -506,7 +506,7 @@ function download(url,name){
 function save(html){
   const blob=new Blob([output(doc,html)],{type:html?'text/html;charset=utf-8':'text/plain;charset=utf-8'})
   const url=URL.createObjectURL(blob)
-  download(url,doc.name+'-中英对照.'+(html?'html':'txt'))
+  download(url,doc.name+'-译页-Yipage-中英对照.'+(html?'html':'txt'))
   setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 $('export').onclick=()=>dialog('导出双语文档',
@@ -521,7 +521,7 @@ async function copy(key){
 $('copySource').onclick=()=>copy('text')
 $('copyTarget').onclick=()=>copy('translation')
 $('sample').onclick=()=>download('./sample.pdf','First Light in the Valley.pdf')
-$('help').onclick=()=>dialog('使用双页','点击「打开 PDF」或直接拖入文件，确认翻译方向后即可阅读。用左右方向键翻页，在菜单中复制本页原文或译文。\n\n支持 100 MB 以内的文字版 PDF。扫描件请先识别文字，加密文件请先解锁。复杂分栏、表格和专业术语建议对照原文核实。\n\nPDF 和正文留在本机。翻译需要支持内置翻译的浏览器及对应语言包，首次使用可能需要下载。若不可用，可只读原文或阅读预先配好的双语示例。最近阅读仅保留本标签页内的 6 份文档，刷新或关闭前请导出。',[['下载英文示例 PDF',()=>$('sample').click()],['下载中文示例 PDF',()=>download('./sample-zh.pdf','山谷初晓.pdf')]])
+$('help').onclick=()=>dialog('使用译页 Yipage','点击「打开 PDF」或直接拖入文件，确认翻译方向后即可阅读。用左右方向键翻页，在菜单中复制本页原文或译文。\n\n支持 100 MB 以内的文字版 PDF。扫描件请先识别文字，加密文件请先解锁。复杂分栏、表格和专业术语建议对照原文核实。\n\nPDF 和正文留在本机。翻译需要支持内置翻译的浏览器及对应语言包，首次使用可能需要下载。若不可用，可只读原文或阅读预先配好的双语示例。最近阅读仅保留本标签页内的 6 份文档，刷新或关闭前请导出。',[['下载英文示例 PDF',()=>$('sample').click()],['下载中文示例 PDF',()=>download('./sample-zh.pdf','山谷初晓.pdf')]])
 $('guide').onclick=()=>$('help').click()
 async function openSample(src,existing){
   const task=reading=new AbortController()

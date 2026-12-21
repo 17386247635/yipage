@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>双页 · PDF 中英对照阅读</title>
+<title>译页 Yipage · PDF 中英对照阅读</title>
 <link rel="icon" href="book.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="workspace.css">
@@ -17,7 +17,7 @@
 <div id="workspace">
  <div id="scrim" hidden></div>
  <aside id="sidebar" aria-label="侧栏">
-  <div class="sideBrand"><button class="brand" data-home><img src="book.svg" width="34" height="34" alt="">双页</button><button id="fold" aria-label="收起侧栏"><i data-icon="panel"></i></button></div>
+  <div class="sideBrand"><button class="brand" data-home aria-label="译页 Yipage，返回首页"><img src="book.svg" width="34" height="34" alt="">译页 <small lang="en">Yipage</small></button><button id="fold" aria-label="收起侧栏"><i data-icon="panel"></i></button></div>
   <nav><button id="homeNav" data-home><i data-icon="home"></i>主页</button>
   <h3>工具</h3>
   <button id="toolPdf" data-pick><i data-icon="translate"></i>PDF 翻译</button>
@@ -27,7 +27,7 @@
   <div class="bottom"><button id="guide"><i data-icon="help"></i>使用帮助</button></div>
  </aside>
  <div class="stage">
-  <div class="topbar"><button id="menu" aria-label="展开侧栏" aria-controls="sidebar"><i data-icon="panel"></i></button><button data-home id="crumb"><i data-icon="prev"></i>返回首页</button><button class="brand" data-home id="compact"><img src="book.svg" width="28" height="28" alt="">双页</button></div>
+  <div class="topbar"><button id="menu" aria-label="展开侧栏" aria-controls="sidebar"><i data-icon="panel"></i></button><button data-home id="crumb"><i data-icon="prev"></i>返回首页</button><button class="brand" data-home id="compact" aria-label="译页 Yipage，返回首页"><img src="book.svg" width="28" height="28" alt="">译页</button></div>
   <main id="home">
    <h1>PDF 中英对照阅读</h1>
    <p class="intro">逐段翻译，原文与译文并排阅读</p>
@@ -67,14 +67,14 @@
 </div>
 <div id="reader" hidden>
  <div class="fileStrip">
-  <button data-home title="返回首页" aria-label="返回首页"><i data-icon="home"></i><span>返回首页</span></button>
+  <button data-home title="返回首页" aria-label="返回首页 · 译页 Yipage"><i data-icon="home"></i><span>返回首页</span></button>
   <div class="fileTab"><i data-icon="translate"></i><span id="name"></span><button data-home aria-label="关闭文档"><i data-icon="close"></i></button></div>
   <button id="upload" data-pick title="打开 PDF" aria-label="打开 PDF"><i data-icon="add"></i></button>
   <section id="notice" hidden role="status"><span></span><button id="noticeAction"></button></section>
   <span id="status" role="status"></span>
  </div>
  <div class="readerTools" aria-label="阅读工具">
-  <span class="service">服务</span><span class="serviceBadge"><i data-icon="translate"></i>双页翻译</span>
+  <span class="service">服务</span><span class="serviceBadge"><i data-icon="translate"></i>译页翻译</span>
   <span class="languageLabel">语言选项</span>
   <button id="direction" title="切换翻译方向" aria-label="切换翻译方向"><span class="picker"><span id="from"></span><i data-icon="lower"></i></span><i data-icon="arrow"></i><span class="picker"><span id="to"></span><i data-icon="lower"></i></span></button>
   <span class="engine"><i data-icon="laptop"></i><span id="kind"></span></span>
@@ -98,7 +98,7 @@
   <button id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
   <select id="size" aria-label="缩放比例"><option value="100">自动缩放</option></select>
   <button id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
-  <button id="export" aria-label="导出双语" title="保存双语文档"><i data-icon="down"></i><span>保存</span></button>
+  <button id="export" aria-label="保存双语文档 · 译页 Yipage" title="保存双语文档"><i data-icon="down"></i><span>保存</span></button>
  </div>
  <div class="readingArea">
   <nav class="rail" aria-label="页面导航">

@@ -4,6 +4,9 @@
 .sideBrand,.topbar,.cta,.privacy,.try,.filecard,.label,.disclosure,.actions,.engines span{display:flex;align-items:center}
 .sideBrand,.label{justify-content:space-between}
 .sideBrand{margin:0 0 30px 10px}
+.sideBrand .brand{gap:6px;min-width:0;overflow:hidden}
+.sideBrand .brand small{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;overflow:hidden}
+@media(max-width:280px){.sideBrand .brand small{display:none}}
 .brand{padding:0}
 #fold,#menu,#crumb{color:var(--quiet)}
 #sidebar nav button,#recent button,#guide{width:100%;justify-content:flex-start;gap:12px;padding:0 14px;min-height:44px;margin-bottom:3px;font-size:15px;color:#324744}
