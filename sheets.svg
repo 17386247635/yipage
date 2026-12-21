@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="182" height="120" viewBox="0 0 182 120">
+<defs>
+<linearGradient id="paper" x2="0.5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8f9f5"/></linearGradient>
+<linearGradient id="jade" x2="1" y2="1"><stop stop-color="#5eaf94"/><stop offset="1" stop-color="#116357"/></linearGradient>
+<filter id="shadow" x="-45%" y="-40%" width="190%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#235b4a" flood-opacity=".16"/></filter></defs>
+<ellipse cx="91" cy="105" rx="65" ry="6" fill="#e3f2eb"/>
+<g transform="rotate(-13 71 62)" filter="url(#shadow)"><rect x="37" y="13" width="69" height="88" rx="9" fill="url(#paper)" stroke="#c6dcd3"/>
+<text x="53" y="57" font-family="Georgia,serif" font-weight="bold" font-size="36" fill="#276b5f">A</text>
+<path d="M50 69h41M50 77h35M50 85h23" stroke="#b4d0c6" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="rotate(11 115 68)" filter="url(#shadow)"><rect x="80" y="24" width="66" height="82" rx="9" fill="url(#jade)" stroke="#408e79"/>
+<path d="M111 36l3 5m-16 3h31m-7 0q-4 18-24 24m7-18q6 13 23 18" stroke="#fffff3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M94 79h39M94 87h29" stroke="#93cfb7" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M148 5q1 12 11 13-10 2-11 13-2-11-12-13 10-1 12-13" fill="#e2a356"/><path d="M21 58q1 7 7 8-6 2-7 8-1-6-7-8 6-1 7-8" fill="#83baa5"/><circle cx="164" cy="71" r="3" fill="#edc48e"/></svg>

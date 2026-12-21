@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双页 · PDF 中英对照阅读</title>
+<link rel="icon" href="book.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="reading.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<input id="file" type="file" hidden accept="application/pdf,.pdf">
+<div id="workspace">
+ <div id="scrim" hidden></div>
+ <aside id="sidebar" aria-label="侧栏">
+  <div class="sideBrand"><button class="brand" data-home><img src="book.svg" width="34" height="34" alt="">双页</button><button id="fold" aria-label="收起侧栏"><i data-icon="panel"></i></button></div>
+  <nav><button id="homeNav" data-home><i data-icon="home"></i>主页</button>
+  <h3>工具</h3>
+  <button id="toolPdf" data-pick><i data-icon="translate"></i>PDF 翻译</button>
+  <button data-sample><i data-icon="book"></i>示例阅读</button>
+  </nav>
+  <h3>最近阅读</h3><div id="recent"><p>暂无阅读记录</p></div>
+  <div class="bottom"><button id="guide"><i data-icon="help"></i>使用帮助</button></div>
+ </aside>
+ <div class="stage">
+  <div class="topbar"><button id="menu" aria-label="展开侧栏" aria-controls="sidebar"><i data-icon="panel"></i></button><button data-home id="crumb"><i data-icon="prev"></i>返回首页</button><button class="brand" data-home id="compact"><img src="book.svg" width="28" height="28" alt="">双页</button></div>
+  <main id="home">
+   <h1>PDF 中英对照阅读</h1>
+   <p class="intro">逐段翻译，原文与译文并排阅读</p>
+   <button id="dropzone" data-pick>
+    <img src="sheets.svg" width="182" height="120" alt="">
+    <strong>将 PDF 拖到这里</strong>
+    <span class="fine">支持文字版 PDF，最大 100 MB</span>
+    <span class="cta"><i data-icon="up"></i>打开 PDF</span>
+   </button>
+   <div class="privacy"><i data-icon="lock"></i>PDF 留在本机，翻译需浏览器支持</div>
+   <button id="example" data-sample>
+    <span class="thumb"></span>
+    <span><b>山谷初晓</b><small>First Light in the Valley · 3 页</small></span>
+    <span class="try">阅读示例<i data-icon="arrow"></i></span>
+   </button>
+  </main>
+  <main id="confirm" hidden>
+   <h1>确认翻译</h1>
+   <div class="filecard">
+    <span class="pdfIcon">PDF</span><div><strong id="fileName"></strong><small id="meta" role="status"></small></div>
+    <button data-pick id="replace"><i data-icon="refresh"></i>更换</button>
+   </div>
+   <div id="issue" role="alert" hidden><strong>无法读取文件</strong><p id="reason"></p><button class="border" id="retry"><i data-icon="refresh"></i>重试</button></div>
+   <div id="options" hidden>
+    <div class="label"><h2>翻译方向</h2><small id="guess"></small></div>
+    <button id="flip" title="切换翻译方向"><span id="source"></span><i data-icon="swap"></i><span id="target"></span></button>
+    <h2>阅读方式</h2>
+    <div class="engines" role="group" aria-label="阅读方式">
+     <button id="local" aria-pressed="true"><i data-icon="laptop"></i><span><b>浏览器翻译</b></span><small id="availability">正在检查支持情况</small></button>
+     <button id="original" aria-pressed="false"><i data-icon="book"></i><span><b>只读原文</b></span><small>无需下载翻译语言包</small></button>
+    </div>
+    <div role="status" class="disclosure"><i data-icon="lock"></i><span id="policy"></span></div>
+   </div>
+   <div class="actions"><button id="cancel" class="border">取消</button><button class="primary" id="start" disabled>开始翻译<i data-icon="arrow"></i></button></div>
+  </main>
+ </div>
+</div>
+<div id="reader" hidden>
+ <div class="fileStrip">
+  <button data-home title="返回首页" aria-label="返回首页"><i data-icon="home"></i><span>返回首页</span></button>
+  <div class="fileTab"><i data-icon="translate"></i><span id="name"></span><button data-home aria-label="关闭文档"><i data-icon="close"></i></button></div>
+  <button id="upload" data-pick title="打开 PDF" aria-label="打开 PDF"><i data-icon="add"></i></button>
+  <section id="notice" hidden role="status"><span></span><button id="noticeAction"></button></section>
+  <span id="status" role="status"></span>
+ </div>
+ <div class="readerTools" aria-label="阅读工具">
+  <span class="service">服务</span><span class="serviceBadge"><i data-icon="translate"></i>双页翻译</span>
+  <span class="languageLabel">语言选项</span>
+  <button id="direction" title="切换翻译方向" aria-label="切换翻译方向"><span class="picker"><span id="from"></span><i data-icon="lower"></i></span><i data-icon="arrow"></i><span class="picker"><span id="to"></span><i data-icon="lower"></i></span></button>
+  <span class="engine"><i data-icon="laptop"></i><span id="kind"></span></span>
+  <div class="pickMenu" id="modes"><button class="picker" data-popup="modeList"><i data-icon="cols"></i><span id="modeLabel">左右对照</span><i data-icon="lower"></i></button>
+   <div class="popup" id="modeList" hidden><button data-mode="both">左右对照</button><button data-mode="src">原文</button><button data-mode="dest">译文</button></div>
+  </div>
+  <b class="divider"></b>
+  <button id="find" aria-label="查找" title="查找"><i data-icon="search"></i></button>
+  <button id="history" aria-label="历史" title="历史"><i data-icon="history"></i><span>历史</span></button>
+  <div class="pickMenu"><button data-popup="readerMenu" aria-label="菜单" title="菜单"><i data-icon="list"></i><span>菜单</span></button>
+   <div class="popup" id="readerMenu" hidden>
+    <button id="menuDirection"><i data-icon="swap"></i>切换翻译方向</button>
+    <button id="copySource"><i data-icon="copy"></i>复制本页原文</button>
+    <button id="copyTarget"><i data-icon="copy"></i>复制本页译文</button>
+    <button id="sample"><i data-icon="down"></i>下载示例 PDF</button>
+    <button id="help"><i data-icon="help"></i>使用帮助</button>
+    <small id="footerPolicy"></small>
+   </div>
+  </div>
+  <b class="divider"></b>
+  <button id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+  <select id="size" aria-label="缩放比例"><option value="100">自动缩放</option></select>
+  <button id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+  <button id="export" aria-label="导出双语" title="保存双语文档"><i data-icon="down"></i><span>保存</span></button>
+ </div>
+ <div class="readingArea">
+  <nav class="rail" aria-label="页面导航">
+   <button id="thumbs" title="缩略图" aria-label="缩略图"><i data-icon="picture"></i></button>
+   <button id="outline" title="目录" aria-label="目录"><i data-icon="outline"></i></button>
+   <button id="first" title="第一页" aria-label="第一页"><i data-icon="first"></i></button>
+   <button id="prev" title="上一页" aria-label="上一页"><i data-icon="raise"></i></button>
+   <input id="page" type="number" value="1" min="1" aria-label="页码"><span>／</span><span id="total"></span>
+   <button id="next" title="下一页" aria-label="下一页"><i data-icon="lower"></i></button>
+   <button id="last" title="末页" aria-label="末页"><i data-icon="last"></i></button>
+   <hr><button id="fullscreen" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+  </nav>
+  <aside id="readerPanel" hidden><div><strong id="panelName"></strong><button id="panelClose" aria-label="关闭面板"><i data-icon="close"></i></button></div><div id="panelBody"></div></aside>
+  <main id="paper" data-mode="both" tabindex="0" aria-label="PDF 连续阅读"><div id="rows"></div></main>
+  <div id="searchBox" hidden><input id="query" type="search" placeholder="查找原文和译文" aria-label="查找内容"><span id="matches"></span>
+   <button id="findPrev" aria-label="上一处"><i data-icon="raise"></i></button><button id="findNext" aria-label="下一处"><i data-icon="lower"></i></button>
+   <button id="findClose" aria-label="关闭查找"><i data-icon="close"></i></button></div>
+ </div>
+</div>
+<dialog id="dialog" aria-labelledby="title">
+ <div class="dialogHead"><h2 id="title"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <div id="details"></div><div id="choices"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<div id="drop" hidden>松开打开 PDF</div>
+</body>
+</html>
